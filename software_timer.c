@@ -1,14 +1,16 @@
 #include "software_timer.h"
 
-// Calculate the ticks elapsed to create a new frequency {timer_f}
+// Calculate the ticks elapsed to create a new frequency (timer_f)
 // Expects tick_f to be higher than timer_f
+// Expects tick_f in Hz and timer_f in Hz 
 uint32_t calc_ticks_ff(uint16_t tick_f, uint16_t timer_f) {
     return tick_f / timer_f;
 }
 
-// Calculate the pacer ticks elapsed to create a new period {timer_t}
+// Calculate the pacer ticks elapsed to create a new period (timer_t)
+// Expects tick_f in Hz and timer_t in ms
 uint32_t calc_ticks_ft(uint16_t tick_f, uint16_t timer_t) {
-    return ((uint32_t)timer_t * 1000) / tick_f;
+    return timer_t * tick_f / 1000; 
 }
 
 // Constructs software timer, uses one of the functions above to calculate period ticks

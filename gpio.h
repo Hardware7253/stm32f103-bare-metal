@@ -12,6 +12,12 @@
 // Recover the pin number of a pin
 #define PIN_NO(pin) (pin & 0xFF)
 
+typedef uint32_t pin_t;
+
+typedef struct {
+    volatile uint32_t CRL, CRH, IDR, ODR, BSRR, BRR, LCKR;
+} gpio_t;
+
 
 typedef enum {
     ANALOG_INPUT,
@@ -24,8 +30,15 @@ typedef enum {
     ALTERNATE_OPEN_DRAIN_OUTPUT,
 } user_pin_mode_t;
 
+typedef enum {
+    GPIO_MAX_10MHZ = 1,
+    GPIO_MAX_2MHZ,
+    GPIO_MAX_50MHZ,
+} pin_speed_t;
+
 void enable_gpio_clock(char bank);
-void setup_gpio(uint32_t pin, user_pin_mode_t mode);
-void write_gpio(uint32_t pin, bool val);
+void setup_gpio(pin_t pin, user_pin_mode_t mode);
+void setup_gpio_w_speed(pin_t pin, user_pin_mode_t mode, pin_speed_t output_speed);
+void write_gpio(pin_t pin, bool val);
 
 #endif
